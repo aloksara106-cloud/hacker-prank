@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hacker Prank</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#000;
+ color:#00ff41;
+ font-family:monospace;
+ overflow:hidden;
+}
+canvas{
+ position:fixed;
+ inset:0;
+}
+#terminal{
+ position:fixed;
+ inset:0;
+ padding:20px;
+ background:#0005;
+ overflow:hidden;
+ font-size:13px;
+ text-shadow:0 0 8px #00ff41;
+}
+#center{
+ position:fixed;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ width:85%;
+ max-width:400px;
+ background:#001008ed;
+ border:2px solid #00ff41;
+ padding:25px;
+ text-align:center;
+ box-shadow:0 0 30px #00ff41;
+}
+#track{
+ height:12px;
+ background:#12351b;
+}
+#bar{
+ height:100%;
+ width:0%;
+ background:#00ff41;
+}
+button{
+ background:black;
+ color:#00ff41;
+ border:1px solid #00ff41;
+ padding:12px;
+ margin-top:15px;
+}
+#exit{
+ position:fixed;
+ bottom:15px;
+ right:15px;
+ z-index:10;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+<div id="terminal"></div>
+
+<div id="center">
+<h2 id="heading">SYSTEM SIMULATION</h2>
+<p id="message">Initializing...</p>
+<div id="track"><div id="bar"></div></div>
+<h1 id="percent">0%</h1>
+<small>Hacker Prank Simulation</small>
+</div>
+
+<button id="exit" onclick="finish()">Exit Prank</button>
+
+<script>
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+let drops=[];
+const chars="01ABCDEF#$@%アイウエオ";
+
+function resize(){
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+ drops=Array(Math.ceil(canvas.width/15)).fill(1);
+}
+resize();
+window.addEventListener("resize",resize);
+
+const matrix=setInterval(()=>{
+ ctx.fillStyle="rgba(0,0,0,0.09)";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle="#00ff41";
+ ctx.font="15px monospace";
+
+ drops.forEach((y,i)=>{
+ const char=chars[Math.floor(Math.random()*chars.length)];
+ ctx.fillText(char,i*15,y*15);
+
+ if(y*15>canvas.height && Math.random()>0.97){
+ drops[i]=0;
+ }
+ drops[i]++;
+ });
+},40);
+
+const logs=[
+ "Initializing virtual terminal...",
+ "Generating encrypted codes...",
+ "Loading simulation modules...",
+ "Scanning virtual network...",
+ "Processing binary sequence...",
+ "Executing visual effects...",
+ "Connecting virtual server...",
+ "Generating matrix data..."
+];
+
+const terminal=document.getElementById("terminal");
+
+const typing=setInterval(()=>{
+ const line=document.createElement("div");
+ line.textContent="> "+logs[Math.floor(Math.random()*logs.length)]
+ +" [0x"+Math.random().toString(16).slice(2,10)+"]";
+
+ terminal.appendChild(line);
+
+ if(terminal.children.length>45){
+ terminal.firstChild.remove();
+ }
+},130);
+
+let progress=0;
+
+const timer=setInterval(()=>{
+ progress++;
+ document.getElementById("percent").textContent=progress+"%";
+ document.getElementById("bar").style.width=progress+"%";
+
+ document.getElementById("message").textContent=
+ logs[Math.floor(progress/13)%logs.length];
+
+ if(progress>=100)finish();
+},150);
+
+function finish(){
+ clearInterval(timer);
+ clearInterval(typing);
+ clearInterval(matrix);
+
+ terminal.innerHTML="";
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ document.getElementById("center").innerHTML=
+ '<h1>😂 GOT YOU!</h1>'+
+ '<h2>YOU GOT PRANKED</h2>'+
+ '<p>Your phone and data are safe.</p>'+
+ '<p>This was only a fake hacker animation.</p>'+
+ '<button onclick="location.reload()">Play Again</button>';
+ document.getElementById("exit").style.display="none";
+}
+</script>
+
+</body>
+</html>
